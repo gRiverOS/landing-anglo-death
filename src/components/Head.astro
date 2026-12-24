@@ -1,6 +1,6 @@
 ---
 /** Metadatos comunes: buscadores, redes sociales y tema. */
-import { SITE } from '../config';
+import { SITE, type Lang } from '../config';
 import { canvasTexture } from '../lib/canvas-texture';
 
 interface Props {
@@ -8,9 +8,12 @@ interface Props {
   description: string;
   path: string;
   type?: 'website' | 'article';
+  lang?: Lang;
+  /** Versiones de la página por idioma (hreflang). */
+  alternates?: Record<string, string>;
   jsonLd: Record<string, unknown>;
 }
-const { title, description, path, type = 'website', jsonLd } = Astro.props;
+const { title, description, path, type = 'website', lang = 'es', alternates = {}, jsonLd } = Astro.props;
 const url = SITE.url + path;
 const image = `${SITE.url}/og.png`;
 ---
@@ -20,10 +23,11 @@ const image = `${SITE.url}/og.png`;
 <title>{title}</title>
 <meta name="description" content={description} />
 <link rel="canonical" href={url} />
+{Object.entries(alternates).map(([code, to]) => <link rel="alternate" hreflang={code} href={SITE.url + to} />)}
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <meta property="og:type" content={type} />
 <meta property="og:site_name" content={SITE.name} />
-<meta property="og:locale" content="es_CL" />
+<meta property="og:locale" content={lang === 'es' ? 'es_CL' : 'en_GB'} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={url} />

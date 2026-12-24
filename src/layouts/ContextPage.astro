@@ -1,0 +1,64 @@
+---
+/** Estructura común de /sobre (español) y /about (inglés). */
+import '../styles/global.css';
+import Artwork from '../components/Artwork.astro';
+import Head from '../components/Head.astro';
+import { ARTWORK_JSON_LD, CONTROLS, SITE, type Lang } from '../config';
+import { TEXTURE_TILE_CM } from '../lib/canvas-texture';
+import { CASE_UPDATED, formatDate, SOURCES } from '../lib/sources';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+}
+const { lang, title, description } = Astro.props;
+
+const PATHS = { es: '/sobre', en: '/about' };
+const UI = {
+  es: { artwork: 'Ver la obra completa', other: 'Read this page in English', sources: 'Fuentes', updated: 'Información al' },
+  en: { artwork: 'See the full artwork', other: 'Leer esta página en español', sources: 'Sources', updated: 'Information as of' },
+}[lang];
+const otherLang = lang === 'es' ? 'en' : 'es';
+const artworkHref = lang === 'es' ? './index.html?lang=es' : './index.html';
+const rootStyle = `--pictogram:${CONTROLS.pictogram.value};--margin:${CONTROLS.margin.value};--texture-tile:${TEXTURE_TILE_CM}`;
+const locale = lang === 'es' ? 'es-CL' : 'en';
+---
+
+<!doctype html>
+<html lang={locale} style={rootStyle} data-lang={lang} data-theme="light" data-texture="on" data-print="full">
+  <head>
+    <Head
+      title={title}
+      description={description}
+      path={PATHS[lang]}
+      type="article"
+      lang={lang}
+      alternates={{ es: PATHS.es, en: PATHS.en, 'x-default': PATHS.en }}
+      jsonLd={{
+        '@type': 'WebPage',
+        name: title,
+        description,
+        url: SITE.url + PATHS[lang],
+        inLanguage: locale,
+        dateModified: CASE_UPDATED,
+        about: ARTWORK_JSON_LD,
+      }}
+    />
+  </head>
+  <body class="text-page">
+    <main>
+      <a class="artwork-link" href={artworkHref} aria-label={UI.artwork}><Artwork /></a>
+      <p class="language-link"><a href={`.${PATHS[otherLang]}.html`} lang={otherLang} hreflang={otherLang}>{UI.other}</a></p>
+
+      <slot />
+
+      <h2>{UI.sources}</h2>
+      <ul>
+        {SOURCES.map((s) => <li><a href={s.url}>{s.name}, {formatDate(s.date, lang)}</a></li>)}
+      </ul>
+      <p>{UI.updated} <time datetime={CASE_UPDATED}>{formatDate(CASE_UPDATED, lang)}</time>.</p>
+      <p><a href={artworkHref}>{UI.artwork}</a></p>
+    </main>
+  </body>
+</html>

@@ -54,7 +54,7 @@ Si está activa, también se imprime oscura.
 
 ## Buscadores
 
-- `/sobre` explica la obra y su contexto, con fuentes y fecha. Si cambia el caso, actualiza `src/pages/sobre.astro` y la fecha en `public/sitemap.xml`.
+- `/sobre` y `/about` explican la obra y su contexto en español e inglés, con fuentes y fecha. Si cambia el caso, actualiza las dos páginas, `src/lib/sources.ts` y la fecha en `public/sitemap.xml`.
 - `src/components/Head.astro` reúne título, descripción, canonical, Open Graph y datos estructurados. El dominio se define en `SITE.url` (`src/config.ts`); también aparece en `robots.txt` y `sitemap.xml`.
 - `public/og.png` es la imagen al compartir (1200 × 630): una captura de Gallery Mode. Rehacerla si cambia la obra.
 
@@ -67,6 +67,7 @@ Si está activa, también se imprime oscura.
 | `src/lib/legend-layout.ts` | Cálculo de tamaños y líneas base de la leyenda |
 | `src/lib/canvas-texture.ts` | Textura vectorial de algodón |
 | `src/components/` | Pictogramas, leyenda, cotas y barra |
+| `src/layouts/ContextPage.astro` | Estructura común de `/sobre` y `/about` |
 | `src/scripts/triptych.ts` | Controles, modos e impresión |
 | `wrangler.jsonc` | Configuración de Cloudflare |
 

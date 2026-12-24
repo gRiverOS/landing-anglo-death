@@ -1,0 +1,10 @@
+---
+import { SOURCES } from '../lib/sources';
+
+interface Props {
+  id: (typeof SOURCES)[number]['id'];
+}
+const source = SOURCES.find((s) => s.id === Astro.props.id)!;
+---
+
+(<a href={source.url}>{source.name}</a>)

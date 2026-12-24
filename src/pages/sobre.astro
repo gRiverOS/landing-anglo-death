@@ -1,126 +1,64 @@
 ---
-/**
- * Contexto de la obra. Cada hecho lleva su fuente y la página su fecha:
- * si cambia el estado del caso, actualizar el texto, `updated` y sitemap.xml.
- */
-import '../styles/global.css';
-import Artwork from '../components/Artwork.astro';
-import Head from '../components/Head.astro';
-import { ARTWORK_JSON_LD, CONTROLS, SITE } from '../config';
-import { TEXTURE_TILE_CM } from '../lib/canvas-texture';
-
-const updated = '2026-12-24';
-const title = 'Anglo American y el río Mapocho: sobre la obra The Maipo River';
-const description =
-  'Qué denuncia el tríptico The Maipo River y qué se sabe de los vertimientos de Los Bronces, con fuentes. Obra independiente, sin relación con Anglo American.';
-const rootStyle = `--pictogram:${CONTROLS.pictogram.value};--margin:${CONTROLS.margin.value};--texture-tile:${TEXTURE_TILE_CM}`;
-
-const sources = {
-  emol: {
-    label: 'Emol, 20 de diciembre de 2026',
-    url: 'https://www.emol.com/noticias/Nacional/2026/12/20/1220518/bronces-anglo-american-investigacion-fiscalizacion.html',
-  },
-  forbes: {
-    label: 'Forbes Chile, 19 de diciembre de 2026',
-    url: 'https://forbes.cl/sostenibilidad/2026-12-19/justicia-ordena-paralizacion-de-10-dias-a-mina-los-bronces-de-anglo-american-por-contaminacion-del-rio-mapocho/',
-  },
-  aljazeera: {
-    label: 'Al Jazeera, 21 de diciembre de 2026',
-    url: 'https://aljazeera.com/news/2026/12/21/copper-mine-in-chile-still-spilling-contaminated-water-into-river',
-  },
-  biobio: {
-    label: 'BioBioChile, 23 de diciembre de 2026',
-    url: 'https://biobiochile.cl/especial/bbcl-investiga/noticias/articulos/2026/12/23/ni-las-sanciones-la-apuraron-21-anos-sin-resolver-el-drenaje-acido-de-anglo-american-en-los-bronces.shtml',
-  },
-};
+/** Contexto de la obra en español. Cada hecho lleva su fuente. Mantener a la par de about.astro. */
+import Source from '../components/Source.astro';
+import ContextPage from '../layouts/ContextPage.astro';
 ---
 
-<!doctype html>
-<html lang="es-CL" style={rootStyle} data-lang="en" data-theme="light" data-texture="on" data-print="full">
-  <head>
-    <Head
-      title={title}
-      description={description}
-      path="/sobre"
-      type="article"
-      jsonLd={{
-        '@type': 'WebPage',
-        name: title,
-        description,
-        url: `${SITE.url}/sobre`,
-        inLanguage: 'es-CL',
-        dateModified: updated,
-        about: ARTWORK_JSON_LD,
-      }}
-    />
-  </head>
-  <body class="text-page">
-    <main>
-      <a class="artwork-link" href="./index.html" aria-label="Ver la obra completa"><Artwork /></a>
+<ContextPage
+  lang="es"
+  title="Derrame de Los Bronces en el río Mapocho: una obra de protesta"
+  description="Qué se sabe del derrame de la mina Los Bronces, de Anglo American, en el río Mapocho, y qué denuncia la obra The Maipo River. Sitio independiente de la empresa."
+>
+  <h1>The Maipo River: una obra sobre Anglo American y el agua de Santiago</h1>
+  <p class="notice">
+    Obra de protesta independiente. Este sitio no pertenece a Anglo American ni tiene relación con la empresa.
+  </p>
 
-      <h1>The Maipo River: una obra sobre Anglo American y el agua de Santiago</h1>
-      <p class="notice">
-        Obra de protesta independiente. Este sitio no pertenece a Anglo American ni tiene relación con la empresa.
-      </p>
+  <h2>La obra</h2>
+  <p>
+    <cite>The Maipo River</cite> es un tríptico de 240 × 100 cm. Usa los pictogramas con que el mundo etiqueta los
+    productos químicos peligrosos: el de peligro para el medio ambiente (GHS09) y el de toxicidad aguda (GHS06). Entre
+    ambos, una acusación escrita en inglés, el idioma de la casa matriz.
+  </p>
+  <p>
+    En español, la leyenda dice: «Anglo American, una multinacional minera, contaminó el río Maipo al derramar
+    compuestos tóxicos, causando daño ambiental». La obra se puede ver <a href="./index.html">en inglés</a> y
+    <a href="./index.html?lang=es">en español</a>.
+  </p>
 
-      <h2>La obra</h2>
-      <p>
-        <cite>The Maipo River</cite> es un tríptico de 240 × 100 cm. Usa los pictogramas con que el mundo etiqueta los
-        productos químicos peligrosos: el de peligro para el medio ambiente (GHS09) y el de toxicidad aguda (GHS06).
-        Entre ambos, una acusación en inglés, el idioma de la casa matriz.
-      </p>
-      <p>
-        En español, la leyenda dice: «Anglo American, una multinacional minera, contaminó el río Maipo al derramar
-        compuestos tóxicos, causando daño ambiental». La obra se puede ver <a href="./index.html">en inglés</a> y
-        <a href="./index.html?lang=es">en español</a>.
-      </p>
+  <h2>El derrame de Los Bronces en el río Mapocho</h2>
+  <p>
+    El 25 de noviembre de 2026 comenzó el derrame en Los Bronces, la mina de cobre de Anglo American en la cordillera
+    de Santiago <Source id="emol" />. El 19 de diciembre hubo otro episodio: una solución con metales disueltos llegó
+    al río San Francisco, afluente del Mapocho <Source id="forbes" />.
+  </p>
 
-      <h2>Qué pasó en Los Bronces</h2>
-      <p>
-        El 25 de noviembre de 2026 comenzó una emergencia por vertimientos en la mina Los Bronces, operada por Anglo
-        American en la cordillera de Santiago (<a href={sources.emol.url}>Emol</a>). El 19 de diciembre hubo otro
-        episodio: una solución con metales disueltos llegó al río San Francisco, afluente del Mapocho
-        (<a href={sources.forbes.url}>Forbes Chile</a>).
-      </p>
-      <p>
-        La Superintendencia del Medio Ambiente formuló tres cargos contra Anglo American Sur. El más grave es por
-        entregar información incompleta y tardía sobre la emergencia; otro, por incumplir medidas de prevención y
-        mitigación (<a href={sources.emol.url}>Emol</a>). También ordenó paralizar la mina por diez días, con
-        autorización del Segundo Tribunal Ambiental (<a href={sources.forbes.url}>Forbes Chile</a>).
-      </p>
+  <h2>Los cargos contra Anglo American</h2>
+  <p>
+    La Superintendencia del Medio Ambiente (SMA) formuló tres cargos contra Anglo American Sur. El más grave es por
+    entregar información incompleta y tardía sobre la emergencia; otro, por incumplir medidas de prevención y
+    mitigación <Source id="emol" />. También ordenó paralizar la mina por diez días, con autorización del Segundo
+    Tribunal Ambiental <Source id="forbes" />.
+  </p>
+  <p>El proceso sigue abierto: los cargos de 2026 son una acusación de la autoridad, no una sanción definitiva.</p>
 
-      <h2>Por qué el Maipo</h2>
-      <p>
-        El Mapocho desemboca en el Maipo. Lo que entra al agua en la cordillera sigue por la misma cuenca que riega y
-        abastece a la Región Metropolitana. Las fuentes citadas aquí documentan los vertimientos en el San Francisco y
-        el Mapocho. El Maipo aparece como cauce que podría verse afectado, en un recurso de protección de la alcaldía de
-        Talagante (<a href={sources.emol.url}>Emol</a>).
-      </p>
+  <h2>De la contaminación del río Mapocho al Maipo</h2>
+  <p>
+    El Mapocho desemboca en el Maipo: es la misma cuenca. Las fuentes citadas aquí documentan los derrames en el San
+    Francisco y el Mapocho. El Maipo aparece como cauce que podría verse afectado, en un recurso de protección de la
+    alcaldía de Talagante <Source id="emol" />.
+  </p>
 
-      <h2>Un antecedente</h2>
-      <p>
-        En 2015 la misma Superintendencia multó a la empresa y clausuró temporalmente el depósito Donoso, de Los
-        Bronces, por drenaje ácido. La empresa pagó la multa y el tribunal confirmó la clausura
-        (<a href={sources.biobio.url}>BioBioChile</a>).
-      </p>
+  <h2>Un antecedente: el drenaje ácido de 2015</h2>
+  <p>
+    En 2015 la SMA multó a la empresa y clausuró temporalmente el depósito Donoso, de Los Bronces, por drenaje ácido.
+    La empresa pagó la multa y el tribunal confirmó la clausura <Source id="biobio" />.
+  </p>
 
-      <h2>Qué dice la empresa</h2>
-      <p>
-        Anglo American atribuye la emergencia al deshielo, que habría sobrepasado sus embalses y sistemas de descarga
-        (<a href={sources.aljazeera.url}>Al Jazeera</a>). Dijo que acataría la paralización y que resolver la
-        contingencia es su máxima prioridad (<a href={sources.forbes.url}>Forbes Chile</a>).
-      </p>
-      <p>
-        El proceso sigue abierto: los cargos de 2026 son una acusación de la autoridad, no una sanción definitiva.
-      </p>
-
-      <h2>Fuentes</h2>
-      <ul>
-        {Object.values(sources).map((s) => <li><a href={s.url}>{s.label}</a></li>)}
-      </ul>
-      <p>Información al <time datetime={updated}>24 de diciembre de 2026</time>.</p>
-
-      <p><a class="back" href="./index.html">Ver la obra completa</a></p>
-    </main>
-  </body>
-</html>
+  <h2>Qué dice Anglo American</h2>
+  <p>
+    La empresa atribuye el derrame al deshielo, que habría sobrepasado sus embalses y sistemas de descarga
+    <Source id="aljazeera" />. Dijo que acataría la paralización y que resolver la contingencia es su máxima prioridad
+    <Source id="forbes" />.
+  </p>
+</ContextPage>
