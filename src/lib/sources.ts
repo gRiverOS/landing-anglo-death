@@ -1,4 +1,4 @@
-/** Fuentes citadas en /sobre y /about. */
+/** Fuentes citadas en /sobre y /about. `date` es null si la página no la muestra. */
 export const SOURCES = [
   {
     id: 'emol',
@@ -23,6 +23,48 @@ export const SOURCES = [
     name: 'BioBioChile',
     date: '2026-12-23',
     url: 'https://biobiochile.cl/especial/bbcl-investiga/noticias/articulos/2026/12/23/ni-las-sanciones-la-apuraron-21-anos-sin-resolver-el-drenaje-acido-de-anglo-american-en-los-bronces.shtml',
+  },
+  {
+    id: 'latercera',
+    name: 'La Tercera',
+    date: '2026-12-22',
+    url: 'https://www.latercera.com/nacional/noticia/ministra-chomali-remarca-que-la-situacion-todavia-no-esta-controlada-en-los-bronces-hasta-anoche-tarde-todavia-seguia-un-pequeno-flujo/',
+  },
+  {
+    id: 'duplos',
+    name: 'Duplos',
+    date: '2026-12-19',
+    url: 'https://duplos.cl/actualidad/derrame-mapocho-fauna-contaminacion-rio-maipo-desembocadura-mar/295930/2026/12/19/',
+  },
+  {
+    id: 'biobioMaipo',
+    name: 'BioBioChile',
+    date: '2026-12-17',
+    url: 'https://www.biobiochile.cl/noticias/nacional/region-de-valparaiso/2026/12/17/mundaca-alerta-por-contaminacion-asociada-a-derrame-de-los-bronces-y-exige-tomar-muestras-en-rio-maipo.shtml',
+  },
+  {
+    id: 'desconcierto',
+    name: 'El Desconcierto',
+    date: '2024-08-28',
+    url: 'https://eldesconcierto.cl/2024/08/29/revelan-que-rio-maipo-del-que-bebe-santiago-esta-saturado-de-zinc-cloruro-y-otros-6-contaminantes',
+  },
+  {
+    id: 'cosmos',
+    name: 'Fundación Cosmos',
+    date: null,
+    url: 'https://fundacioncosmos.cl/proyecto/santuario-humedal-rio-maipo/',
+  },
+  {
+    id: 'uc',
+    name: 'Universidad Católica',
+    date: null,
+    url: 'https://www.uc.cl/academia-en-los-medios/la-crisis-hidrica-esta-redefiniendo-la-seguridad-del-agua-en-la-region-metropolitana/',
+  },
+  {
+    id: 'epa',
+    name: 'EPA',
+    date: null,
+    url: 'https://www.epa.gov/wqc/aquatic-life-criteria-copper',
   },
 ] as const;
 

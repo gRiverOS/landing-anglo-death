@@ -17,7 +17,7 @@ Sitio Astro estático con la obra (`/`) y su contexto en español (`/sobre`) e i
 - Gallery Mode muestra sólo la obra. La barra aparece con actividad y se oculta sola.
 - Imprimir es a escala real, 1 cm = `1cm`, sin escalado.
 
-- En `/sobre` y `/about`, que deben decir lo mismo, cada hecho lleva fuente y las acusaciones en trámite se presentan como tales, con la versión de la empresa. Las fuentes documentan el Mapocho; el Maipo, sólo como posible afectado. No afirmar más que eso.
+- En `/sobre` y `/about`, que deben decir lo mismo, cada hecho lleva fuente y las acusaciones en trámite se presentan como tales, con la versión de la empresa. Las mediciones son del San Francisco y el Mapocho. Al 24-12-2026 ninguna fuente confirma que el derrame llegara al Maipo o a su humedal: escribirlo como riesgo («podría») hasta tener una medición publicada.
 - El título, la descripción y `/sobre` dejan claro que el sitio es independiente de Anglo American. El dominio lleva su nombre, así que no quitarlo.
 
 ## Decisiones

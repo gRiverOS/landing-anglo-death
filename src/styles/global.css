@@ -583,6 +583,9 @@ button[aria-pressed='true'] {
 .text-page ul {
   padding-left: 20px;
 }
+.text-page li + li {
+  margin-top: 6px;
+}
 .text-page a:not(.artwork-link) {
   color: inherit;
   text-underline-offset: 3px;
