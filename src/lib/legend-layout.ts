@@ -20,7 +20,7 @@ export interface LegendLayout {
 export function layoutLegend(
   marginCm: number,
   scale: number,
-  widest: { primary: number; secondary: number } = LEGEND.metrics,
+  widest: { primary: number; secondary: number },
 ): LegendLayout {
   const side = Math.max(LEGEND.minSideMargin, marginCm);
   const available = Math.min(LEGEND.maxWidth, PANEL.width - 2 * side) * 10;
@@ -29,13 +29,13 @@ export function layoutLegend(
 
   const primarySize = (width * LEGEND.primaryFill) / widest.primary;
   const secondarySize = width / widest.secondary;
-  const caps = LEGEND.lines.map(
-    (line) => (line.primary ? primarySize : secondarySize) * LEGEND.metrics.capHeight,
+  const caps = LEGEND.primary.map(
+    (primary) => (primary ? primarySize : secondarySize) * LEGEND.capHeight,
   );
   // Más aire junto a las líneas principales: por peso y porque su coma baja más.
-  const gaps = LEGEND.lines
+  const gaps = LEGEND.primary
     .slice(0, -1)
-    .map((line, i) => (line.primary || LEGEND.lines[i + 1].primary ? 1.4 : 1));
+    .map((primary, i) => (primary || LEGEND.primary[i + 1] ? 1.4 : 1));
   const sum = (values: number[]) => values.reduce((total, value) => total + value, 0);
   const gapUnit = (height - sum(caps)) / sum(gaps);
 

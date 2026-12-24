@@ -163,6 +163,11 @@ body {
   width: 100%;
   height: 100%;
 }
+/* `visibility` y no `display`: el script necesita medir ambos idiomas */
+:root:not([data-lang='es']) [data-legend='es'],
+:root[data-lang='es'] [data-legend='en'] {
+  visibility: hidden;
+}
 .legend-line {
   fill: var(--ink);
   font-family: var(--font);
@@ -352,6 +357,7 @@ body {
   transition: opacity 0.25s;
 }
 .modes,
+.languages,
 .sliders,
 .actions {
   display: flex;

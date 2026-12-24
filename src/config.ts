@@ -15,22 +15,39 @@ export const LEGEND = {
   minSideMargin: 8,
   /** Fracción del ancho que ocupa la línea principal más larga. */
   primaryFill: 0.94,
-  /** `primary` marca las líneas de mayor tamaño y peso. */
-  lines: [
-    { text: 'ANGLO AMERICAN,', primary: true },
-    { text: 'A MULTINATIONAL MINING COMPANY,', primary: false },
-    { text: 'CONTAMINATED', primary: false },
-    { text: 'THE MAIPO RIVER', primary: true },
-    { text: 'BY SPILLING TOXIC COMPOUNDS,', primary: false },
-    { text: 'CAUSING', primary: false },
-    { text: 'ENVIRONMENTAL DAMAGE.', primary: false },
-  ],
+  /** Renglones de mayor tamaño y peso. Valen para todos los idiomas. */
+  primary: [true, false, false, true, false, false, false],
+  /** El inglés es el original; el español mantiene sus siete renglones. */
+  text: {
+    en: [
+      'ANGLO AMERICAN,',
+      'A MULTINATIONAL MINING COMPANY,',
+      'CONTAMINATED',
+      'THE MAIPO RIVER',
+      'BY SPILLING TOXIC COMPOUNDS,',
+      'CAUSING',
+      'ENVIRONMENTAL DAMAGE.',
+    ],
+    es: [
+      'ANGLO AMERICAN,',
+      'UNA MULTINACIONAL MINERA,',
+      'CONTAMINÓ',
+      'EL RÍO MAIPO',
+      'AL DERRAMAR COMPUESTOS TÓXICOS,',
+      'CAUSANDO',
+      'DAÑO AMBIENTAL.',
+    ],
+  },
+  /** Altura de las mayúsculas de DINish Condensed, en em. */
+  capHeight: 0.6904,
   /**
-   * Métricas de DINish Condensed en em: ancho de la línea más larga de cada
-   * nivel y altura de las mayúsculas. Definen el HTML inicial; el navegador
-   * vuelve a medir los anchos con la fuente realmente cargada.
+   * Ancho en em de la línea más larga de cada nivel. Define el HTML inicial; el
+   * navegador vuelve a medirlo con la fuente realmente cargada.
    */
-  metrics: { primary: 6.166, secondary: 12.395, capHeight: 0.6904 },
+  widest: {
+    en: { primary: 6.166, secondary: 12.395 },
+    es: { primary: 6.166, secondary: 12.761 },
+  },
 };
 
 export const SITE = {
@@ -56,3 +73,6 @@ export const ARTWORK_JSON_LD = {
   height: { '@type': 'Distance', name: `${ARTWORK.height} cm` },
   about: ['Contaminación del agua', 'Anglo American', 'Río Maipo', 'Río Mapocho', 'Los Bronces'],
 };
+
+export type Lang = keyof typeof LEGEND.text;
+export const LANGS = Object.keys(LEGEND.text) as Lang[];

@@ -35,7 +35,11 @@ const image = `${SITE.url}/og.png`;
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 1 9 5 5 9 1 5Z' fill='%23fafaf7' stroke='%23e60012' stroke-width='1.2'/%3E%3C/svg%3E" />
 <script is:inline type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', ...jsonLd }).replace(/</g, '\\u003c')} />
 <style is:inline set:html={`:root{--texture:${canvasTexture('#000')}}:root[data-theme=dark]{--texture:${canvasTexture('#fff')}}`}></style>
-{/* Antes de pintar, para que ?theme=dark no parpadee en claro */}
+{/* Antes de pintar, para que ?theme=dark y ?lang=es no parpadeen */}
 <script is:inline>
-  if (new URLSearchParams(location.search).get('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+  {
+    const params = new URLSearchParams(location.search);
+    if (params.get('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    if (params.get('lang') === 'es') document.documentElement.dataset.lang = 'es';
+  }
 </script>

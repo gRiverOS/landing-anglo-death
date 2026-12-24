@@ -9,7 +9,7 @@ Sitio Astro estático con dos páginas, la obra (`/`) y su contexto (`/sobre`), 
 
 ## Reglas que no se rompen
 
-- La leyenda es literal, en inglés, con su puntuación y sus siete renglones. El panel central no lleva nada más.
+- La leyenda original es la inglesa, literal, con su puntuación y sus siete renglones. La española conserva renglones, jerarquía y caja de 64 × 44 cm. Se ve una a la vez y el panel central no lleva nada más.
 - Los tres paneles miden exactamente lo mismo. `--art-w` se redondea a múltiplos de 12 px por eso.
 - Los pictogramas son cuadrados, comparten eje horizontal y no se deforman ni se invierten.
 - Paleta: rojo `#E60012`, negro `#000000`, lienzo `#FAFAF7`, separación `#D1D1D1`. El muro oscuro `#2E2E2E` es la única adición.
@@ -27,7 +27,7 @@ Sitio Astro estático con dos páginas, la obra (`/`) y su contexto (`/sobre`), 
 - **Márgenes de 5 cm:** área de resguardo por panel. Limitan el pictograma y, sobre 8 cm, también la leyenda.
 - **Texto al 100 %:** ya ocupa el máximo de 64 cm, por eso el control sólo reduce.
 - **Aire junto a las líneas principales:** la coma de «AMERICAN,» chocaba con el renglón siguiente. Revisarla si se cambian fuente o tamaños.
-- **Fuente:** DINish Condensed (basada en DIN 1451, OFL). Si se cambia, actualizar `LEGEND.metrics` en `src/config.ts`.
+- **Fuente:** DINish Condensed (basada en DIN 1451, OFL). Si se cambia, actualizar `LEGEND.widest` y `LEGEND.capHeight` en `src/config.ts`.
 - **Pictogramas:** trazados desde los PNG originales; el GHS09 se rehízo con nodos limpios. Las rutas están en `Pictogram.astro`.
 - **Versión oscura:** lienzo negro y leyenda clara. El interior de los pictogramas sigue blanco, como define el GHS.
 - **Textura:** sólo en pantalla; la tela impresa ya tiene la suya.

@@ -1,4 +1,4 @@
-import { CONTROLS, LEGEND, PANEL } from '../config';
+import { CONTROLS, LANGS, LEGEND, PANEL, type Lang } from '../config';
 import { layoutLegend } from '../lib/legend-layout';
 
 type Mode = 'gallery' | 'technical';
@@ -16,21 +16,28 @@ const textureButton = byId<HTMLButtonElement>('texture');
 const fullscreenButton = byId<HTMLButtonElement>('fullscreen');
 const toolbar = byId('toolbar');
 const printDialog = byId<HTMLDialogElement>('print-dialog');
-const legendLines = [...document.querySelectorAll<SVGTextElement>('.legend-line')];
+const legendLines = Object.fromEntries(
+  LANGS.map((lang) => [
+    lang,
+    [...document.querySelectorAll<SVGTextElement>(`[data-legend='${lang}'] .legend-line`)],
+  ]),
+) as Record<Lang, SVGTextElement[]>;
 
 /* ── Leyenda ── */
 
+type Widest = { primary: number; secondary: number };
+
 /** Ancho en em de la línea más larga de cada nivel, con la fuente en uso. */
-function measureLegend() {
-  const widest = { primary: 0, secondary: 0 };
-  legendLines.forEach((node, i) => {
-    const level = LEGEND.lines[i].primary ? 'primary' : 'secondary';
+function measureLegend(lang: Lang): Widest {
+  const measured: Widest = { primary: 0, secondary: 0 };
+  legendLines[lang].forEach((node, i) => {
+    const level = LEGEND.primary[i] ? 'primary' : 'secondary';
     const ems = node.getComputedTextLength() / parseFloat(getComputedStyle(node).fontSize);
-    widest[level] = Math.max(widest[level], ems);
+    measured[level] = Math.max(measured[level], ems);
   });
-  return widest.primary && widest.secondary ? widest : LEGEND.metrics;
+  return measured.primary && measured.secondary ? measured : LEGEND.widest[lang];
 }
-let widest: { primary: number; secondary: number } = LEGEND.metrics;
+const widest: Record<Lang, Widest> = { ...LEGEND.widest };
 
 /* ── Medidas ── */
 
@@ -46,18 +53,22 @@ function update() {
   inputs.pictogram.max = String(PANEL.width - 2 * margin);
   const pictogram = inputs.pictogram.valueAsNumber;
   const text = inputs.text.valueAsNumber;
-  const legend = layoutLegend(margin, text / 100, widest);
 
+  let legend = layoutLegend(margin, text / 100, widest.en);
+  for (const lang of LANGS) {
+    legend = layoutLegend(margin, text / 100, widest[lang]);
+    legendLines[lang].forEach((node, i) => {
+      const size = LEGEND.primary[i] ? legend.primarySize : legend.secondarySize;
+      node.setAttribute('font-size', size.toFixed(2));
+      node.setAttribute('y', legend.baselines[i].toFixed(2));
+    });
+  }
+
+  // La caja mide lo mismo en todos los idiomas: sirve cualquiera.
   root.style.setProperty('--pictogram', String(pictogram));
   root.style.setProperty('--margin', String(margin));
   root.style.setProperty('--legend-w', String(legend.width / 10));
   root.style.setProperty('--legend-h', String(legend.height / 10));
-
-  legendLines.forEach((node, i) => {
-    const size = LEGEND.lines[i].primary ? legend.primarySize : legend.secondarySize;
-    node.setAttribute('font-size', size.toFixed(2));
-    node.setAttribute('y', legend.baselines[i].toFixed(2));
-  });
 
   byId('pictogram-output').textContent = `${pictogram} cm`;
   byId('margin-output').textContent = `${margin} cm`;
@@ -72,15 +83,33 @@ function setTexture(on: boolean) {
   textureButton.setAttribute('aria-pressed', String(on));
 }
 
-/** El tema queda en la URL, para poder compartir la versión oscura. */
+/** Tema e idioma quedan en la URL, para poder compartir cada versión. */
+function setParam(name: string, value: string | null) {
+  const url = new URL(location.href);
+  if (value) url.searchParams.set(name, value);
+  else url.searchParams.delete(name);
+  history.replaceState(null, '', url);
+
+  const about = new URLSearchParams();
+  for (const key of ['theme', 'lang']) {
+    const current = url.searchParams.get(key);
+    if (current) about.set(key, current);
+  }
+  byId<HTMLAnchorElement>('about').search = about.toString();
+}
+
+function setLang(lang: Lang) {
+  root.dataset.lang = lang;
+  document.querySelectorAll<HTMLElement>('[data-lang-button]').forEach((button) => {
+    button.setAttribute('aria-pressed', String(button.dataset.langButton === lang));
+  });
+  setParam('lang', lang === 'en' ? null : lang);
+}
+
 function setTheme(dark: boolean) {
   root.dataset.theme = dark ? 'dark' : 'light';
   themeButton.setAttribute('aria-pressed', String(dark));
-  const url = new URL(location.href);
-  if (dark) url.searchParams.set('theme', 'dark');
-  else url.searchParams.delete('theme');
-  history.replaceState(null, '', url);
-  byId<HTMLAnchorElement>('about').search = dark ? '?theme=dark' : '';
+  setParam('theme', dark ? 'dark' : null);
 }
 
 function reset() {
@@ -147,6 +176,10 @@ document.querySelectorAll<HTMLElement>('[data-mode-button]').forEach((button) =>
   button.addEventListener('click', () => setMode(button.dataset.modeButton as Mode));
 });
 
+document.querySelectorAll<HTMLElement>('[data-lang-button]').forEach((button) => {
+  button.addEventListener('click', () => setLang(button.dataset.langButton as Lang));
+});
+
 if (document.fullscreenEnabled) {
   fullscreenButton.addEventListener('click', toggleFullscreen);
   document.addEventListener('fullscreenchange', () => {
@@ -177,6 +210,7 @@ window.addEventListener('keydown', (event) => {
   const key = event.key.toLowerCase();
   if (key === 'g') setMode('gallery');
   if (key === 't') setMode('technical');
+  if (key === 'l') setLang(root.dataset.lang === 'es' ? 'en' : 'es');
   if (key === 'd') setTheme(root.dataset.theme !== 'dark');
   if (key === 'f' && document.fullscreenEnabled) toggleFullscreen();
 });
@@ -187,7 +221,8 @@ new ResizeObserver(() => {
 
 /* ── Inicio ── */
 
-// ?mode=technical abre en ese modo y ?theme=dark, en la versión oscura.
+// ?mode=technical, ?theme=dark y ?lang=es abren directo en esa versión.
+setLang(root.dataset.lang === 'es' ? 'es' : 'en');
 setTheme(root.dataset.theme === 'dark');
 const params = new URLSearchParams(location.search);
 setMode(params.get('mode') === 'technical' ? 'technical' : 'gallery');
@@ -197,6 +232,6 @@ update();
 Promise.all([400, 700].map((weight) => document.fonts.load(`${weight} 16px 'DINish Condensed'`)))
   .catch(() => {})
   .then(() => {
-    widest = measureLegend();
+    for (const lang of LANGS) widest[lang] = measureLegend(lang);
     update();
   });

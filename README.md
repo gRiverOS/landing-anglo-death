@@ -32,6 +32,11 @@ Es un sitio estático: Cloudflare Workers sirve `dist/` tal cual, sin adaptador 
 
 `F` activa la pantalla completa.
 
+### Español e inglés
+
+Botones «EN» y «ES», tecla `L` o enlace directo con `?lang=es`. El inglés es el original y la versión inicial.
+El idioma cambia la leyenda, no los controles. Se imprime la versión que esté a la vista.
+
 ### Versión oscura
 
 Botón «Oscuro», tecla `D` o enlace directo con `?theme=dark` (se combina con `?mode=technical`).

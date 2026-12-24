@@ -1,21 +1,28 @@
 ---
-import { CONTROLS, LEGEND, PANEL } from '../config';
+import { CONTROLS, LANGS, LEGEND, PANEL } from '../config';
 import { layoutLegend } from '../lib/legend-layout';
 
-const layout = layoutLegend(CONTROLS.margin.value, CONTROLS.text.value / 100);
-const fullText = LEGEND.lines.map((line) => line.text).join(' ');
+const versions = LANGS.map((lang) => ({
+  lang,
+  lines: LEGEND.text[lang],
+  layout: layoutLegend(CONTROLS.margin.value, CONTROLS.text.value / 100, LEGEND.widest[lang]),
+}));
 ---
 
-{/* Texto SVG real (vectorial y seleccionable). 1 unidad = 1 mm. */}
-<svg class="legend" viewBox={`0 0 ${PANEL.width * 10} ${PANEL.height * 10}`} role="img" aria-label={fullText}>
+{/* Texto SVG real (vectorial y seleccionable). 1 unidad = 1 mm. El CSS muestra sólo el idioma activo. */}
+<svg class="legend" viewBox={`0 0 ${PANEL.width * 10} ${PANEL.height * 10}`}>
   {
-    LEGEND.lines.map((line, i) => (
-      <text
-        class:list={['legend-line', { 'is-primary': line.primary }]}
-        x={PANEL.width * 5}
-        y={layout.baselines[i].toFixed(2)}
-        font-size={(line.primary ? layout.primarySize : layout.secondarySize).toFixed(2)}
-      >{line.text}</text>
+    versions.map(({ lang, lines, layout }) => (
+      <g class="legend-version" data-legend={lang} lang={lang} role="img" aria-label={lines.join(' ')}>
+        {lines.map((line, i) => (
+          <text
+            class:list={['legend-line', { 'is-primary': LEGEND.primary[i] }]}
+            x={PANEL.width * 5}
+            y={layout.baselines[i].toFixed(2)}
+            font-size={(LEGEND.primary[i] ? layout.primarySize : layout.secondarySize).toFixed(2)}
+          >{line}</text>
+        ))}
+      </g>
     ))
   }
 </svg>
