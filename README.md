@@ -54,7 +54,7 @@ Si está activa, también se imprime oscura.
 
 ## Buscadores
 
-- `/sobre` y `/about` explican la obra y su contexto en español e inglés, con fuentes y fecha. Si cambia el caso, actualiza las dos páginas, `src/lib/sources.ts` y la fecha en `public/sitemap.xml`.
+- `/sobre` y `/about` explican la obra y su contexto en español e inglés, con fuentes y fecha. Si cambia el caso, actualiza las dos páginas, `src/lib/sources.ts` y la fecha en `public/sitemap.xml`. El footer enlaza al repositorio (`SITE.repo` en `src/config.ts`); si se renombra, actualízalo ahí.
 - `src/components/Head.astro` reúne título, descripción, canonical, Open Graph y datos estructurados. El dominio se define en `SITE.url` (`src/config.ts`); también aparece en `robots.txt` y `sitemap.xml`.
 - `public/og.png` es la imagen al compartir (1200 × 630): una captura de Gallery Mode. Rehacerla si cambia la obra.
 

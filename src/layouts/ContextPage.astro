@@ -16,8 +16,8 @@ const { lang, title, description } = Astro.props;
 
 const PATHS = { es: '/sobre', en: '/about' };
 const UI = {
-  es: { artwork: 'Ver la obra completa', other: 'Read this page in English', sources: 'Fuentes', updated: 'Información al' },
-  en: { artwork: 'See the full artwork', other: 'Leer esta página en español', sources: 'Sources', updated: 'Information as of' },
+  es: { artwork: 'Ver la obra completa', other: 'Read this page in English', sources: 'Fuentes', updated: 'Información al', footer: '¿Encontraste un error o una fuente nueva? El código y el historial de cambios son públicos en' },
+  en: { artwork: 'See the full artwork', other: 'Leer esta página en español', sources: 'Sources', updated: 'Information as of', footer: 'Found a mistake or a new source? The code and its change history are public on' },
 }[lang];
 const otherLang = lang === 'es' ? 'en' : 'es';
 const artworkHref = lang === 'es' ? './index.html?lang=es' : './index.html';
@@ -60,5 +60,8 @@ const locale = lang === 'es' ? 'es-CL' : 'en';
       <p>{UI.updated} <time datetime={CASE_UPDATED}>{formatDate(CASE_UPDATED, lang)}</time>.</p>
       <p><a href={artworkHref}>{UI.artwork}</a></p>
     </main>
+    <footer>
+      <p>{UI.footer} <a href={SITE.repo}>GitHub</a>.</p>
+    </footer>
   </body>
 </html>

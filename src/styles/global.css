@@ -551,10 +551,18 @@ button[aria-pressed='true'] {
   font-size: 20px;
   line-height: 1.5;
 }
-.text-page main {
+.text-page main,
+.text-page footer {
   width: min(660px, 100% - 40px);
   margin: 0 auto;
-  padding: 32px 0 72px;
+}
+.text-page main {
+  padding: 32px 0;
+}
+.text-page footer {
+  padding: 20px 0 56px;
+  border-top: 1px solid var(--separator);
+  font-size: 18px;
 }
 .artwork-link {
   /* Misma obra a otra escala: basta con redefinir su centímetro */
