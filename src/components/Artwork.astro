@@ -1,0 +1,16 @@
+---
+import Legend from './Legend.astro';
+import Pictogram from './Pictogram.astro';
+---
+
+<article class="artwork" lang="en" aria-label="Triptych, 240 × 100 cm">
+  <section class="panel" data-panel="1" aria-label="Environmental Hazard">
+    <Pictogram code="ghs09" label="GHS09 pictogram: dead tree and dead fish, hazardous to the environment" />
+  </section>
+  <section class="panel" data-panel="2" aria-label="Environmental Statement">
+    <Legend />
+  </section>
+  <section class="panel" data-panel="3" aria-label="Acute Toxicity">
+    <Pictogram code="ghs06" label="GHS06 pictogram: skull and crossbones, acute toxicity" />
+  </section>
+</article>

@@ -11,17 +11,17 @@ Requiere Node.js 22.23.4 o superior.
 | --- | --- |
 | `npm install` | Instala Astro (única vez que se necesita Internet) |
 | `npm run dev` | Desarrollo en `http://localhost:4321` |
-| `npm run build` | Genera `dist/index.html` |
+| `npm run build` | Genera el sitio en `dist/` |
 | `npm run preview` | Sirve la versión compilada |
 | `npm run deploy` | Compila y publica en Cloudflare |
 
-`dist/index.html` lleva el CSS, el JS, los SVG y las fuentes adentro: se abre con doble clic, sin servidor ni conexión.
+Cada HTML de `dist/` lleva el CSS, el JS, los SVG y las fuentes adentro: `dist/index.html` se abre con doble clic, sin servidor ni conexión.
 
 ## Publicar en Cloudflare
 
 Es un sitio estático: Cloudflare Workers sirve `dist/` tal cual, sin adaptador de Astro.
 
-- **Desde el computador:** `npx wrangler login` (una vez) y luego `npm run deploy`. Queda en `maipo-triptych.<tu-subdominio>.workers.dev`; el nombre se cambia en `wrangler.jsonc`.
+- **Desde el computador:** `npx wrangler login` (una vez) y luego `npm run deploy`. Publica en https://angloamerican.lat y `www`; el dominio se define en `wrangler.jsonc`. La dirección `workers.dev` está desactivada.
 - **Desde un repositorio:** conéctalo en Workers & Pages con build `npm run build` y deploy `npx wrangler deploy`.
 
 ## Modos
@@ -46,6 +46,12 @@ Si está activa, también se imprime oscura.
 - El PDF es vectorial y RGB. Pide al taller la conversión a su perfil CMYK y una prueba del rojo `#E60012`.
 - No incluye demasía (*bleed*). Si la tela va montada en bastidor, el taller debe agregarla.
 - La textura no se imprime, porque la tela real ya tiene la suya.
+
+## Buscadores
+
+- `/sobre` explica la obra y su contexto, con fuentes y fecha. Si cambia el caso, actualiza `src/pages/sobre.astro` y la fecha en `public/sitemap.xml`.
+- `src/components/Head.astro` reúne título, descripción, canonical, Open Graph y datos estructurados. El dominio se define en `SITE.url` (`src/config.ts`); también aparece en `robots.txt` y `sitemap.xml`.
+- `public/og.png` es la imagen al compartir (1200 × 630): una captura de Gallery Mode. Rehacerla si cambia la obra.
 
 ## Estructura
 

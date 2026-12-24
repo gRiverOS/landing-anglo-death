@@ -1,0 +1,41 @@
+---
+/** Metadatos comunes: buscadores, redes sociales y tema. */
+import { SITE } from '../config';
+import { canvasTexture } from '../lib/canvas-texture';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  type?: 'website' | 'article';
+  jsonLd: Record<string, unknown>;
+}
+const { title, description, path, type = 'website', jsonLd } = Astro.props;
+const url = SITE.url + path;
+const image = `${SITE.url}/og.png`;
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={url} />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content={SITE.name} />
+<meta property="og:locale" content="es_CL" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={url} />
+<meta property="og:image" content={image} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={SITE.imageAlt} />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 1 9 5 5 9 1 5Z' fill='%23fafaf7' stroke='%23e60012' stroke-width='1.2'/%3E%3C/svg%3E" />
+<script is:inline type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', ...jsonLd }).replace(/</g, '\\u003c')} />
+<style is:inline set:html={`:root{--texture:${canvasTexture('#000')}}:root[data-theme=dark]{--texture:${canvasTexture('#fff')}}`}></style>
+{/* Antes de pintar, para que ?theme=dark no parpadee en claro */}
+<script is:inline>
+  if (new URLSearchParams(location.search).get('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+</script>

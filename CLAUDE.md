@@ -5,7 +5,7 @@ Memoria del proyecto para sesiones futuras. El uso y la estructura están en `RE
 ## Qué es
 
 Obra conceptual de denuncia ambiental, 240 × 100 cm, en tres paneles de 80 × 100 cm: GHS09, leyenda y GHS06.
-Sitio Astro estático que compila a un único `dist/index.html`, pensado para Cloudflare.
+Sitio Astro estático con dos páginas, la obra (`/`) y su contexto (`/sobre`), publicado en Cloudflare.
 
 ## Reglas que no se rompen
 
@@ -16,6 +16,9 @@ Sitio Astro estático que compila a un único `dist/index.html`, pensado para Cl
 - Funciona sin conexión y por `file://`: nada de CDN, fuentes remotas ni assets fuera del HTML. No quitar `inlineStylesheets` ni `assetsInlineLimit`.
 - Gallery Mode muestra sólo la obra. La barra aparece con actividad y se oculta sola.
 - Imprimir es a escala real, 1 cm = `1cm`, sin escalado.
+
+- En `/sobre`, cada hecho lleva fuente y las acusaciones en trámite se presentan como tales, con la versión de la empresa. Las fuentes documentan el Mapocho; el Maipo, sólo como posible afectado. No afirmar más que eso.
+- El título, la descripción y `/sobre` dejan claro que el sitio es independiente de Anglo American. El dominio lleva su nombre, así que no quitarlo.
 
 ## Decisiones
 
@@ -39,5 +42,7 @@ Sitio Astro estático que compila a un único `dist/index.html`, pensado para Cl
 5. Guardar como PDF desde Chrome: una página de 2400 × 1000 mm.
 
 ## Publicación
+
+El dominio raíz usa una ruta del Worker, no `custom_domain`, porque al conectarlo conservaba un registro `A` con proxy. Si se borra ese registro, cambiar la ruta a `custom_domain` en el mismo momento, o el sitio deja de resolver.
 
 `npm run deploy` publica en Cloudflare Workers y deja el sitio visible para cualquiera. No ejecutarlo sin confirmación explícita.

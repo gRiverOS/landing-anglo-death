@@ -32,3 +32,27 @@ export const LEGEND = {
    */
   metrics: { primary: 6.166, secondary: 12.395, capHeight: 0.6904 },
 };
+
+export const SITE = {
+  url: 'https://angloamerican.lat',
+  name: 'The Maipo River',
+  description:
+    'Tríptico de protesta sobre Anglo American y la contaminación del agua en Santiago de Chile. Obra independiente, sin relación con la empresa.',
+  imageAlt:
+    'Tríptico: pictograma de peligro ambiental, leyenda sobre Anglo American y el río Maipo, y pictograma de toxicidad aguda',
+};
+
+/** Datos estructurados de la obra (schema.org). */
+export const ARTWORK_JSON_LD = {
+  '@type': 'VisualArtwork',
+  name: SITE.name,
+  description: SITE.description,
+  url: `${SITE.url}/`,
+  image: `${SITE.url}/og.png`,
+  artform: 'Tríptico',
+  dateCreated: '2026',
+  inLanguage: 'en',
+  width: { '@type': 'Distance', name: `${ARTWORK.width} cm` },
+  height: { '@type': 'Distance', name: `${ARTWORK.height} cm` },
+  about: ['Contaminación del agua', 'Anglo American', 'Río Maipo', 'Río Mapocho', 'Los Bronces'],
+};

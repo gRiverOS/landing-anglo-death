@@ -518,11 +518,85 @@ button[aria-pressed='true'] {
   }
 }
 
+.toolbar a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  color: inherit;
+  text-underline-offset: 4px;
+  white-space: nowrap;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ── Página «Sobre la obra» ─────────────────────────────────── */
+.text-page {
+  height: auto;
+  overflow: visible;
+  background: var(--canvas);
+  font-size: 20px;
+  line-height: 1.5;
+}
+.text-page main {
+  width: min(660px, 100% - 40px);
+  margin: 0 auto;
+  padding: 32px 0 72px;
+}
+.artwork-link {
+  /* Misma obra a otra escala: basta con redefinir su centímetro */
+  --art-w: min(660px, 100vw - 40px);
+  --cm: calc(var(--art-w) / 240);
+  display: block;
+}
+.text-page h1 {
+  margin: 40px 0 16px;
+  font-size: clamp(34px, 6vw, 48px);
+  line-height: 1.05;
+  text-wrap: balance;
+}
+.text-page h2 {
+  margin: 40px 0 8px;
+  font-size: 28px;
+  line-height: 1.15;
+}
+.text-page p,
+.text-page ul {
+  margin: 0 0 16px;
+}
+.text-page ul {
+  padding-left: 20px;
+}
+.text-page a:not(.artwork-link) {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+.text-page .notice {
+  padding: 12px 16px;
+  border: 2px solid var(--red);
+}
+
 /* ── Print Mode ─────────────────────────────────────────────── */
 /* El script cambia el tamaño a 800 × 1000 mm al imprimir paneles sueltos */
 @page {
   size: 2400mm 1000mm;
   margin: 0;
+}
+
+/* «Sobre la obra» es un documento común */
+@page texto {
+  size: A4;
+  margin: 20mm;
+}
+.text-page {
+  page: texto;
 }
 
 @media print {

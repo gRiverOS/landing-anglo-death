@@ -3,5 +3,12 @@
   "name": "maipo-triptych",
   "compatibility_date": "2026-12-01",
   // Sitio estático: Cloudflare sirve dist/ directamente, sin código de Worker.
-  "assets": { "directory": "./dist" }
+  "assets": { "directory": "./dist" },
+  "routes": [
+    // Ruta y no custom_domain: el dominio conserva un registro A con proxy.
+    { "pattern": "angloamerican.lat/*", "zone_name": "angloamerican.lat" },
+    { "pattern": "www.angloamerican.lat", "custom_domain": true }
+  ],
+  "workers_dev": false,
+  "preview_urls": false
 }

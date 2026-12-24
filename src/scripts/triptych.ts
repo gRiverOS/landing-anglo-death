@@ -80,6 +80,7 @@ function setTheme(dark: boolean) {
   if (dark) url.searchParams.set('theme', 'dark');
   else url.searchParams.delete('theme');
   history.replaceState(null, '', url);
+  byId<HTMLAnchorElement>('about').search = dark ? '?theme=dark' : '';
 }
 
 function reset() {
