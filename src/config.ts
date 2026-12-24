@@ -52,7 +52,7 @@ export const LEGEND = {
 
 export const SITE = {
   url: 'https://angloamerican.lat',
-  repo: 'https://github.com/gRiverOS/landing-anglo-death',
+  repo: 'https://github.com/gRiverOS/the-maipo-river',
   name: 'The Maipo River',
   description:
     'Tríptico de protesta sobre Anglo American y la contaminación del agua en Santiago de Chile. Obra independiente, sin relación con la empresa.',
