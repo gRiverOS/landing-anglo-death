@@ -1,4 +1,4 @@
-/** Fuentes citadas en /sobre y /about. `date` es null si la página no la muestra. */
+/** Fuentes citadas en /sobre y /about. `date` es null si la página no la muestra; `work` acredita autoría y título. */
 export const SOURCES = [
   {
     id: 'emol',
@@ -65,6 +65,13 @@ export const SOURCES = [
     name: 'EPA',
     date: null,
     url: 'https://www.epa.gov/wqc/aquatic-life-criteria-copper',
+  },
+  {
+    id: 'chilota',
+    name: 'Escuelita Chilota',
+    work: 'Vera Sativa, «El Mapocho, de la mina al mar»',
+    date: '2026-12-23',
+    url: 'https://escuelitachilota.cl/2026/12/23/mapocho-de-la-mina-al-mar.html',
   },
 ] as const;
 

@@ -3,8 +3,12 @@ import { SOURCES } from '../lib/sources';
 
 interface Props {
   id: (typeof SOURCES)[number]['id'];
+  /** Sección de la fuente a la que apunta el enlace, sin «#». */
+  section?: string;
 }
-const source = SOURCES.find((s) => s.id === Astro.props.id)!;
+const { id, section } = Astro.props;
+const source = SOURCES.find((s) => s.id === id)!;
+const href = section ? `${source.url}#${encodeURIComponent(section)}` : source.url;
 ---
 
-(<a href={source.url}>{source.name}</a>)
+(<a href={href}>{source.name}</a>)

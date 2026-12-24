@@ -55,7 +55,7 @@ const locale = lang === 'es' ? 'es-CL' : 'en';
 
       <h2>{UI.sources}</h2>
       <ul>
-        {SOURCES.map((s) => <li><a href={s.url}>{s.name}{s.date && `, ${formatDate(s.date, lang)}`}</a></li>)}
+        {SOURCES.map((s) => <li><a href={s.url}>{'work' in s && `${s.work}, `}{s.name}{s.date && `, ${formatDate(s.date, lang)}`}</a></li>)}
       </ul>
       <p>{UI.updated} <time datetime={CASE_UPDATED}>{formatDate(CASE_UPDATED, lang)}</time>.</p>
       <p><a href={artworkHref}>{UI.artwork}</a></p>
