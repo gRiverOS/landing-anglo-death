@@ -1,0 +1,21 @@
+---
+import { CONTROLS, LEGEND, PANEL } from '../config';
+import { layoutLegend } from '../lib/legend-layout';
+
+const layout = layoutLegend(CONTROLS.margin.value, CONTROLS.text.value / 100);
+const fullText = LEGEND.lines.map((line) => line.text).join(' ');
+---
+
+{/* Texto SVG real (vectorial y seleccionable). 1 unidad = 1 mm. */}
+<svg class="legend" viewBox={`0 0 ${PANEL.width * 10} ${PANEL.height * 10}`} role="img" aria-label={fullText}>
+  {
+    LEGEND.lines.map((line, i) => (
+      <text
+        class:list={['legend-line', { 'is-primary': line.primary }]}
+        x={PANEL.width * 5}
+        y={layout.baselines[i].toFixed(2)}
+        font-size={(line.primary ? layout.primarySize : layout.secondarySize).toFixed(2)}
+      >{line.text}</text>
+    ))
+  }
+</svg>

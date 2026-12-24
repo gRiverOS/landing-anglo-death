@@ -1,0 +1,68 @@
+---
+import { CONTROLS, PANEL } from '../config';
+
+const sliders = [
+  { id: 'pictogram', label: 'Pictogramas', max: PANEL.width - 2 * CONTROLS.margin.value, ...CONTROLS.pictogram },
+  { id: 'margin', label: 'Márgenes', ...CONTROLS.margin },
+  { id: 'text', label: 'Texto', ...CONTROLS.text },
+];
+const scopes = [
+  { value: 'full', label: 'Tríptico completo', size: '2400 × 1000 mm' },
+  { value: 'panels', label: 'Los tres paneles, una página cada uno', size: '3 × 800 × 1000 mm' },
+  { value: '1', label: 'Panel 1, Environmental Hazard', size: '800 × 1000 mm' },
+  { value: '2', label: 'Panel 2, Environmental Statement', size: '800 × 1000 mm' },
+  { value: '3', label: 'Panel 3, Acute Toxicity', size: '800 × 1000 mm' },
+];
+---
+
+<div class="toolbar" id="toolbar" role="toolbar" aria-label="Controles de la obra">
+  <div class="modes" role="group" aria-label="Modo de visualización">
+    <button type="button" data-mode-button="gallery" aria-pressed="true" title="Tecla G">Gallery</button>
+    <button type="button" data-mode-button="technical" aria-pressed="false" title="Tecla T">Technical</button>
+  </div>
+  <div class="sliders">
+    {
+      sliders.map((s) => (
+        <label class="slider">
+          <span>{s.label}</span>
+          <output id={`${s.id}-output`} for={s.id} />
+          <input type="range" id={s.id} min={s.min} max={s.max} step={s.step} value={s.value} autocomplete="off" />
+        </label>
+      ))
+    }
+  </div>
+  <div class="actions">
+    <button type="button" id="theme" aria-pressed="false" title="Tecla D">Oscuro</button>
+    <button type="button" id="texture" aria-pressed="true">Textura</button>
+    <button type="button" id="reset">Restablecer</button>
+    <button type="button" id="fullscreen" aria-pressed="false" title="Tecla F">Pantalla completa</button>
+    <button type="button" id="open-print">Imprimir…</button>
+  </div>
+</div>
+
+<dialog class="print-dialog" id="print-dialog" aria-labelledby="print-title">
+  <form method="dialog">
+    <h2 id="print-title">Imprimir a escala real</h2>
+    <fieldset>
+      <legend>Qué imprimir</legend>
+      {
+        scopes.map((s, i) => (
+          <label class="scope">
+            <input type="radio" name="scope" value={s.value} checked={i === 0} />
+            <span>{s.label}</span>
+            <small>{s.size}</small>
+          </label>
+        ))
+      }
+    </fieldset>
+    <p>
+      En el diálogo del navegador elige «Guardar como PDF», escala 100 % y márgenes «Ninguno».
+      Usa Chrome o Edge: otros navegadores pueden ignorar el tamaño de página.
+      Si tu impresora no llega a este formato, manda el PDF a un taller de gran formato.
+    </p>
+    <div class="dialog-actions">
+      <button value="cancel">Cancelar</button>
+      <button value="print" class="is-main">Imprimir</button>
+    </div>
+  </form>
+</dialog>

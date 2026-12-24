@@ -1,0 +1,51 @@
+---
+import '../styles/global.css';
+import Legend from '../components/Legend.astro';
+import Pictogram from '../components/Pictogram.astro';
+import TechnicalOverlay from '../components/TechnicalOverlay.astro';
+import Toolbar from '../components/Toolbar.astro';
+import { CONTROLS } from '../config';
+import { canvasTexture, TEXTURE_TILE_CM } from '../lib/canvas-texture';
+
+const rootStyle = [
+  `--pictogram:${CONTROLS.pictogram.value}`,
+  `--margin:${CONTROLS.margin.value}`,
+  `--texture-tile:${TEXTURE_TILE_CM}`,
+].join(';');
+---
+
+<!doctype html>
+<html lang="es-CL" style={rootStyle} data-mode="gallery" data-theme="light" data-texture="on" data-print="full">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The Maipo River, tríptico</title>
+    <meta name="description" content="Tríptico conceptual de denuncia ambiental, 240 × 100 cm." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 1 9 5 5 9 1 5Z' fill='%23fafaf7' stroke='%23e60012' stroke-width='1.2'/%3E%3C/svg%3E" />
+    <style is:inline set:html={`:root{--texture:${canvasTexture('#000')}}:root[data-theme=dark]{--texture:${canvasTexture('#fff')}}`}></style>
+    {/* Antes de pintar, para que ?theme=dark no parpadee en claro */}
+    <script is:inline>
+      if (new URLSearchParams(location.search).get('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    </script>
+  </head>
+  <body>
+    <main class="stage">
+      <article class="artwork" lang="en" aria-label="Triptych, 240 × 100 cm">
+        <section class="panel" data-panel="1" aria-label="Environmental Hazard">
+          <Pictogram code="ghs09" label="GHS09 pictogram: dead tree and dead fish, hazardous to the environment" />
+        </section>
+        <section class="panel" data-panel="2" aria-label="Environmental Statement">
+          <Legend />
+        </section>
+        <section class="panel" data-panel="3" aria-label="Acute Toxicity">
+          <Pictogram code="ghs06" label="GHS06 pictogram: skull and crossbones, acute toxicity" />
+        </section>
+      </article>
+      <TechnicalOverlay />
+    </main>
+    <Toolbar />
+    <script>
+      import '../scripts/triptych';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,55 @@
+---
+/**
+ * Cotas de Technical Mode. Cada cota se ubica en cm sobre la obra (--x, --y, --len)
+ * y se separa en px (--off), para que los textos se lean a cualquier tamaño.
+ */
+import { ARTWORK, PANEL } from '../config';
+
+const panels = [0, 1, 2].map((i) => i * PANEL.width);
+const outer = [panels[0], panels[2]];
+---
+
+<div class="technical" role="group" aria-label="Cotas de la obra">
+  <span class="axis is-horizontal"></span>
+  {panels.map((x) => <span class="axis is-vertical" style={`--x:${x + PANEL.width / 2}`} />)}
+  {panels.map((x) => <span class="safe-area" style={`--panel:${x}`} />)}
+  <span class="text-box"><span class="dim-label" data-label="text-box"></span></span>
+
+  <span class="dim is-horizontal" style={`--x:0;--y:0;--len:${ARTWORK.width};--off:-50px`}>
+    <span class="dim-label">{ARTWORK.width} cm</span>
+  </span>
+  {
+    panels.map((x) => (
+      <span class="dim is-horizontal" style={`--x:${x};--y:0;--len:${PANEL.width};--off:-20px`}>
+        <span class="dim-label">{PANEL.width} cm</span>
+      </span>
+    ))
+  }
+  <span class="dim is-vertical" style={`--x:0;--y:0;--len:${ARTWORK.height};--off:-20px`}>
+    <span class="dim-label">{ARTWORK.height} cm</span>
+  </span>
+
+  {
+    outer.map((x) => (
+      <>
+        <span class="dim is-horizontal is-below" style={`--x:calc(${x + PANEL.width / 2} - var(--pictogram) / 2);--y:calc(50 + var(--pictogram) / 2);--len:var(--pictogram);--off:10px`}>
+          <span class="dim-label" data-label="pictogram" />
+        </span>
+        <span class="dim is-vertical" style={`--x:calc(${x + PANEL.width / 2} - var(--pictogram) / 2);--y:calc(50 - var(--pictogram) / 2);--len:var(--pictogram);--off:-10px`}>
+          <span class="dim-label" data-label="pictogram" />
+        </span>
+        <span class="dim is-horizontal is-margin" style={`--x:${x};--y:92;--len:var(--margin)`}>
+          <span class="dim-label" data-label="margin" />
+        </span>
+        <span class="dim is-vertical is-margin" style={`--x:${x + 72};--y:0;--len:var(--margin)`}>
+          <span class="dim-label" data-label="margin" />
+        </span>
+      </>
+    ))
+  }
+
+  <p class="line-key">
+    <span class="key-axis">Eje central</span>
+    <span class="key-safe">Margen exterior (<b data-label="margin"></b>) y caja de texto</span>
+  </p>
+</div>

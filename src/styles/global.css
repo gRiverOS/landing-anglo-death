@@ -1,0 +1,588 @@
+@font-face {
+  font-family: 'DINish Condensed';
+  src: url('../fonts/dinish-condensed-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+}
+@font-face {
+  font-family: 'DINish Condensed';
+  src: url('../fonts/dinish-condensed-latin-700-normal.woff2') format('woff2');
+  font-weight: 700;
+}
+
+/* ── Parámetros ─────────────────────────────────────────────── */
+:root {
+  /* Color */
+  --red: #e60012;
+  --black: #000000;
+  --canvas: #fafaf7;
+  --separator: #d1d1d1;
+  --wall: var(--separator); /* muro y separación entre paneles */
+  --ink: var(--black); /* leyenda, cotas y controles */
+  --sign: none; /* interior del pictograma: deja ver el lienzo */
+  --guide: rgb(0 0 0 / 0.55);
+
+  /* Tipografía */
+  --font: 'DINish Condensed', 'DIN Condensed', 'Roboto Condensed', Oswald, 'Helvetica Neue Condensed', sans-serif;
+  --weight-primary: 700;
+  --weight-secondary: 400;
+
+  /* Medidas de la obra en cm (sin unidad). --pictogram y --margin vienen
+     de src/config.ts y los controles los actualizan. */
+  --panel-w: 80;
+  --panel-h: 100;
+
+  /* Espacio alrededor de la obra en pantalla */
+  --pad-x: clamp(12px, 2.5vw, 48px);
+  --pad-top: clamp(12px, 2.5vw, 48px);
+  --pad-bottom: 16px;
+  --bar-h: 64px; /* lo mide el script */
+
+  /* La obra ocupa el mayor rectángulo 12:5 disponible */
+  --art-fit: max(
+    120px,
+    min(100vw - 2 * var(--pad-x), (100dvh - var(--bar-h) - var(--pad-top) - var(--pad-bottom)) * 2.4)
+  );
+  --art-w: var(--art-fit);
+  --art-h: calc(var(--art-w) / 2.4);
+
+  /* Un centímetro de la obra. Toda medida interna es un múltiplo de esto. */
+  --cm: calc(var(--art-w) / 240);
+}
+
+/* Versión oscura: lienzo negro y leyenda clara. Los pictogramas no se invierten,
+   conservan su interior blanco porque así los define el GHS. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --canvas: #000000;
+  --wall: #2e2e2e;
+  --ink: #fafaf7;
+  --sign: #fafaf7;
+  --guide: rgb(255 255 255 / 0.6);
+}
+
+/* Múltiplos de 12 px: cada panel mide un número entero de píxeles,
+   así los tres son exactamente iguales. */
+@supports (width: round(down, 1px, 1px)) {
+  :root {
+    --art-w: round(down, var(--art-fit), 12px);
+  }
+}
+
+:root[data-mode='technical'] {
+  --pad-x: 44px;
+  --pad-top: 76px;
+  --pad-bottom: 48px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--wall);
+  color: var(--ink);
+  font: 400 16px/1.2 var(--font);
+}
+
+/* ── Obra ───────────────────────────────────────────────────── */
+.stage {
+  position: absolute;
+  left: calc(50% - var(--art-w) / 2);
+  /* Centrada en la ventana, salvo que chocara con la barra o las cotas */
+  top: max(
+    var(--pad-top),
+    min(50dvh - var(--art-h) / 2, 100dvh - var(--bar-h) - var(--pad-bottom) - var(--art-h))
+  );
+  width: var(--art-w);
+  height: var(--art-h);
+}
+
+.artwork {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, calc(var(--panel-w) * var(--cm)));
+  grid-template-rows: calc(var(--panel-h) * var(--cm));
+  box-shadow: 0 calc(0.5 * var(--cm)) calc(2 * var(--cm)) rgb(0 0 0 / 0.16);
+}
+
+/* Separación de 3 mm dibujada sobre la unión, para no alterar los 240 cm */
+.artwork::before,
+.artwork::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset-block: 0;
+  left: calc(var(--panel-w) * var(--cm));
+  width: max(2px, 0.3 * var(--cm));
+  translate: -50%;
+  background: var(--wall);
+}
+.artwork::after {
+  left: calc(2 * var(--panel-w) * var(--cm));
+}
+
+.panel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-color: var(--canvas);
+}
+
+:root[data-texture='on'] .panel {
+  background-image: var(--texture);
+  background-size: calc(var(--texture-tile) * var(--cm)) calc(var(--texture-tile) * var(--cm));
+}
+
+.pictogram {
+  flex: none;
+  /* Nunca invade el margen exterior */
+  width: calc(min(var(--pictogram), var(--panel-w) - 2 * var(--margin)) * var(--cm));
+  aspect-ratio: 1;
+}
+.pictogram-edge {
+  fill: var(--sign);
+  stroke: var(--black);
+  stroke-width: 3;
+}
+.pictogram-frame {
+  fill: var(--red);
+  fill-rule: evenodd;
+}
+.pictogram-figure {
+  fill: var(--black);
+  fill-rule: evenodd;
+}
+
+.legend {
+  flex: none;
+  width: 100%;
+  height: 100%;
+}
+.legend-line {
+  fill: var(--ink);
+  font-family: var(--font);
+  font-weight: var(--weight-secondary);
+  text-anchor: middle;
+  text-rendering: geometricPrecision;
+  white-space: pre;
+}
+.legend-line.is-primary {
+  font-weight: var(--weight-primary);
+}
+
+/* ── Technical Mode ─────────────────────────────────────────── */
+.technical {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  font-size: 14px;
+  line-height: 1;
+}
+:root[data-mode='technical'] .technical {
+  display: block;
+}
+
+.dim {
+  position: absolute;
+  left: calc(var(--x) * var(--cm));
+  top: calc(var(--y) * var(--cm));
+}
+.dim.is-horizontal {
+  width: calc(var(--len) * var(--cm));
+  margin-top: var(--off, 0px);
+  border-top: 1px solid;
+}
+.dim.is-vertical {
+  height: calc(var(--len) * var(--cm));
+  margin-left: var(--off, 0px);
+  border-left: 1px solid;
+}
+.dim::before,
+.dim::after {
+  content: '';
+  position: absolute;
+  background: currentColor;
+}
+.dim.is-horizontal::before,
+.dim.is-horizontal::after {
+  top: -5px;
+  width: 1px;
+  height: 9px;
+}
+.dim.is-horizontal::after {
+  right: 0;
+}
+.dim.is-vertical::before,
+.dim.is-vertical::after {
+  left: -5px;
+  width: 9px;
+  height: 1px;
+}
+.dim.is-vertical::after {
+  bottom: 0;
+}
+.dim-label {
+  position: absolute;
+  white-space: nowrap;
+}
+.dim.is-horizontal > .dim-label {
+  left: 50%;
+  bottom: 5px;
+  translate: -50%;
+}
+.dim.is-horizontal.is-below > .dim-label {
+  top: 6px;
+  bottom: auto;
+}
+.dim.is-vertical > .dim-label {
+  top: 50%;
+  right: 5px;
+  translate: 0 -50%;
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+}
+/* Cotas de margen: son muy cortas, la etiqueta va al costado */
+.dim.is-horizontal.is-margin > .dim-label {
+  left: calc(100% + 7px);
+  bottom: auto;
+  top: 0;
+  translate: 0 -50%;
+}
+.dim.is-vertical.is-margin > .dim-label {
+  right: auto;
+  left: 50%;
+  top: calc(100% + 6px);
+  translate: -50%;
+  writing-mode: horizontal-tb;
+  rotate: none;
+}
+
+.axis {
+  --dash: var(--red) 0 12px, transparent 12px 16px, var(--red) 16px 18px, transparent 18px 22px;
+  position: absolute;
+}
+.axis.is-horizontal {
+  inset-inline: -10px;
+  top: 50%;
+  height: 1px;
+  background: repeating-linear-gradient(to right, var(--dash));
+}
+.axis.is-vertical {
+  inset-block: -10px;
+  left: calc(var(--x) * var(--cm));
+  width: 1px;
+  background: repeating-linear-gradient(to bottom, var(--dash));
+}
+
+.safe-area,
+.text-box {
+  position: absolute;
+  border: 1px dashed var(--guide);
+}
+.safe-area {
+  left: calc((var(--panel) + var(--margin)) * var(--cm));
+  top: calc(var(--margin) * var(--cm));
+  width: calc((var(--panel-w) - 2 * var(--margin)) * var(--cm));
+  height: calc((var(--panel-h) - 2 * var(--margin)) * var(--cm));
+}
+.text-box {
+  left: calc((120 - var(--legend-w, 64) / 2) * var(--cm));
+  top: calc((50 - var(--legend-h, 44) / 2) * var(--cm));
+  width: calc(var(--legend-w, 64) * var(--cm));
+  height: calc(var(--legend-h, 44) * var(--cm));
+}
+.text-box > .dim-label,
+.dim.is-below > .dim-label {
+  /* Tapa el eje central que pasa por detrás */
+  padding-inline: 5px;
+  background: var(--canvas);
+}
+.text-box > .dim-label {
+  top: calc(100% + 8px);
+  left: 50%;
+  translate: -50%;
+}
+
+.line-key {
+  position: absolute;
+  top: calc(100% + 20px);
+  right: 0;
+  left: 0;
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin: 0;
+}
+
+.line-key b {
+  font-weight: inherit;
+}
+.line-key span::before {
+  content: '';
+  display: inline-block;
+  width: 28px;
+  margin-right: 8px;
+  vertical-align: middle;
+  border-top: 1px dashed var(--guide);
+}
+.line-key .key-axis::before {
+  height: 1px;
+  border: 0;
+  background: linear-gradient(to right, var(--red) 0 12px, transparent 12px 15px, var(--red) 15px 17px, transparent 17px 20px, var(--red) 20px);
+}
+
+/* ── Barra de herramientas ──────────────────────────────────── */
+.toolbar {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 32px;
+  padding: 10px 16px calc(12px + env(safe-area-inset-bottom));
+  transition: opacity 0.25s;
+}
+.modes,
+.sliders,
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 20px;
+}
+
+/* En Gallery Mode la barra aparece sólo al mover el puntero, tocar o usar Tab */
+:root[data-mode='gallery']:not([data-awake]) .toolbar:not(:has(:focus-visible)) {
+  opacity: 0;
+  pointer-events: none;
+}
+:root[data-mode='gallery']:not([data-awake]) body {
+  cursor: none;
+}
+
+button {
+  min-height: 36px;
+  padding: 0 2px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+button:hover {
+  border-bottom-color: var(--guide);
+}
+button[aria-pressed='true'] {
+  border-bottom-color: var(--ink);
+}
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.slider {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  width: 136px;
+  white-space: nowrap;
+}
+.slider input {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--ink);
+}
+
+@media (max-width: 700px) {
+  .toolbar {
+    gap: 4px 20px;
+  }
+  .sliders {
+    flex-wrap: nowrap;
+    gap: 16px;
+    width: 100%;
+  }
+  .slider {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+    font-size: 14px;
+  }
+  .slider input {
+    height: 28px;
+  }
+  .actions {
+    gap: 4px 14px;
+  }
+  .technical {
+    font-size: 11px;
+  }
+}
+/* Sin espacio para las cotas de margen: su medida queda en la leyenda de líneas */
+@media (max-width: 500px) {
+  .dim.is-margin {
+    display: none;
+  }
+}
+/* Teléfono apaisado: una sola fila desplazable, para no quitarle alto a la obra */
+@media (max-height: 480px) {
+  .toolbar {
+    flex-wrap: nowrap;
+    justify-content: safe center;
+    overflow-x: auto;
+    padding-block: 4px;
+  }
+  .toolbar > * {
+    flex: none;
+    flex-wrap: nowrap;
+    width: auto;
+  }
+  .slider {
+    flex: none;
+    width: 124px;
+  }
+}
+
+/* ── Diálogo de impresión ───────────────────────────────────── */
+.print-dialog {
+  width: min(460px, 100vw - 24px);
+  padding: 24px;
+  border: 2px solid var(--ink);
+  background: var(--canvas);
+  color: var(--ink);
+}
+.print-dialog::backdrop {
+  background: rgb(0 0 0 / 0.55);
+}
+.print-dialog h2 {
+  margin: 0 0 16px;
+  font-size: 26px;
+  line-height: 1.1;
+}
+.print-dialog fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.print-dialog legend {
+  padding: 0 0 4px;
+}
+.scope {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  border-top: 1px solid var(--wall);
+}
+.scope input {
+  margin: 0;
+  accent-color: var(--ink);
+}
+.scope small {
+  margin-left: auto;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.print-dialog p {
+  margin: 12px 0 16px;
+  line-height: 1.4;
+}
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 16px;
+}
+.dialog-actions .is-main {
+  padding: 0 20px;
+  border: 0;
+  background: var(--ink);
+  color: var(--canvas);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toolbar {
+    transition: none;
+  }
+}
+
+/* ── Print Mode ─────────────────────────────────────────────── */
+/* El script cambia el tamaño a 800 × 1000 mm al imprimir paneles sueltos */
+@page {
+  size: 2400mm 1000mm;
+  margin: 0;
+}
+
+@media print {
+  :root,
+  :root[data-mode] {
+    --art-w: 240cm;
+    --cm: 1cm; /* escala real, sin ajuste */
+  }
+  body {
+    height: auto;
+    overflow: visible;
+    background: none;
+  }
+  .toolbar,
+  .technical,
+  .print-dialog,
+  :root[data-mode] .technical {
+    display: none;
+  }
+  .stage {
+    position: static;
+    width: auto;
+    height: auto;
+  }
+  .artwork {
+    box-shadow: none;
+  }
+  .panel {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .artwork::before,
+  .artwork::after {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  /* El soporte ya tiene su propia trama: la tela simulada no se imprime */
+  :root[data-texture] .panel {
+    background-image: none;
+  }
+
+  /* Paneles sueltos */
+  :root:not([data-print='full']) .artwork {
+    display: block;
+  }
+  :root:not([data-print='full']) .artwork::before,
+  :root:not([data-print='full']) .artwork::after {
+    display: none;
+  }
+  :root:not([data-print='full']) .panel {
+    width: calc(var(--panel-w) * var(--cm));
+    height: calc(var(--panel-h) * var(--cm));
+    break-inside: avoid;
+  }
+  :root[data-print='panels'] .panel + .panel {
+    break-before: page;
+  }
+  :root[data-print='1'] .panel:not([data-panel='1']),
+  :root[data-print='2'] .panel:not([data-panel='2']),
+  :root[data-print='3'] .panel:not([data-panel='3']) {
+    display: none;
+  }
+}

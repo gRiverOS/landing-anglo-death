@@ -1,0 +1,7 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "maipo-triptych",
+  "compatibility_date": "2026-12-01",
+  // Sitio estático: Cloudflare sirve dist/ directamente, sin código de Worker.
+  "assets": { "directory": "./dist" }
+}
